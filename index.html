@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIG MAMA · sushi & soul kitchen</title>
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #fefcf5;  /* soft rice paper white */
+      color: #2e2a28;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* ----- FONTS ----- */
+    h1, h2, h3, .logo {
+      font-family: 'Playfair Display', 'Times New Roman', serif;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    /* ----- container utility ----- */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ----- HEADER & NAVIGATION ----- */
+    header {
+      background: #8B1E3F;  /* deep berry red - bold like BIG MAMA */
+      color: #f0e9dd;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .header-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #FFD966;  /* warm gold */
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 0 #5a1e2e;
+    }
+
+    .logo span {
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      color: #f5d7b3;
+      display: block;
+      line-height: 1.2;
+      letter-spacing: 2px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    nav a {
+      color: #f0e9dd;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: color 0.2s;
+      padding-bottom: 0.3rem;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav a:hover {
+      color: #FFD966;
+      border-bottom-color: #FFD966;
+    }
+
+    /* ----- HERO SECTION ----- */
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                  url('https://images.pexels.com/photos/3634741/pexels-photo-3634741.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+      background-size: cover;
+      background-position: center 40%;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      padding: 2.5rem;
+      background: rgba(139, 30, 63, 0.3);
+      backdrop-filter: blur(4px);
+      border-radius: 60px;
+      border: 2px solid #FFD966;
+    }
+
+    .hero h2 {
+      font-size: 5rem;
+      margin-bottom: 1rem;
+      text-shadow: 3px 3px 0 #8B1E3F;
+      letter-spacing: 4px;
+    }
+
+    .hero h2 span {
+      font-size: 2.5rem;
+      display: block;
+      color: #FFD966;
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+
+    .btn {
+      background-color: #FFD966;
+      color: #8B1E3F;
+      padding: 1rem 3rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.3rem;
+      text-decoration: none;
+      display: inline-block;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+      border: 2px solid #8B1E3F;
+    }
+
+    .btn:hover {
+      background-color: #ffe68f;
+      transform: scale(1.02);
+      box-shadow: 0 12px 24px rgba(255, 217, 102, 0.4);
+    }
+
+    /* ----- SECTION STYLING ----- */
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-title {
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 1rem;
+      color: #8B1E3F;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 150px;
+      height: 4px;
+      background: #FFD966;
+      margin: 1rem auto 0;
+      border-radius: 4px;
+    }
+
+    .section-sub {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3rem auto;
+      font-size: 1.2rem;
+      color: #5f5b57;
+    }
+
+    /* ----- IMAGE GALLERY (FIXED WITH WORKING PEXELS) ----- */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .gallery-item {
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -10px rgba(139, 30, 63, 0.3);
+      transition: transform 0.3s ease;
+      height: 300px;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-10px);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* ----- MENU GRID ----- */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+      margin: 3rem 0;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px rgba(139, 30, 63, 0.1);
+      transition: all 0.2s;
+      border: 1px solid #ffd96680;
+    }
+
+    .menu-card:hover {
+      box-shadow: 0 25px 40px rgba(139, 30, 63, 0.25);
+    }
+
+    .menu-img {
+      height: 240px;
+      overflow: hidden;
+    }
+
+    .menu-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .menu-content {
+      padding: 1.8rem 1.5rem 2rem;
+    }
+
+    .menu-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: #8B1E3F;
+    }
+
+    .menu-price {
+      color: #b55a3b;
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+
+    .menu-desc {
+      color: #5f5b57;
+      margin-bottom: 1rem;
+    }
+
+    .tag {
+      background: #FFD966;
+      color: #8B1E3F;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      display: inline-block;
+      font-weight: 600;
+    }
+
+    /* ----- ABOUT SECTION (with Bakhita) ----- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-grid img {
+      width: 100%;
+      border-radius: 50px;
+      box-shadow: 0 20px 30px rgba(139, 30, 63, 0.3);
+      border: 5px solid #FFD966;
+    }
+
+    .about-text h3 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      color: #8B1E3F;
+    }
+
+    .about-text h3 span {
+      color: #b55a3b;
+      font-size: 2rem;
+    }
+
+    .about-text p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+      color: #46423e;
+    }
+
+    .founder-quote {
+      font-style: italic;
+      font-size: 1.3rem;
+      background: #fff1d6;
+      padding: 1.5rem;
+      border-radius: 40px;
+      border-left: 8px solid #8B1E3F;
+      margin: 2rem 0;
+    }
+
+    /* ----- TESTIMONIALS ----- */
+    .testimonials {
+      background: #fff1d6;
+      border-radius: 80px 80px 0 0;
+      padding: 5rem 0;
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+
+    .testi-card {
+      background: white;
+      padding: 2rem 2rem 2.5rem;
+      border-radius: 50px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      border: 2px solid #FFD966;
+    }
+
+    .testi-card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      border: 5px solid #8B1E3F;
+    }
+
+    .testi-name {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #8B1E3F;
+    }
+
+    .testi-role {
+      color: #b55a3b;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .testi-text {
+      font-style: italic;
+      color: #46423e;
+    }
+
+    /* ----- RESERVATION FORM ----- */
+    .reservation {
+      background: #8B1E3F;
+      color: #f0e9dd;
+      border-radius: 0 0 80px 80px;
+    }
+
+    .reservation form {
+      max-width: 700px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.1);
+      padding: 3rem;
+      border-radius: 70px;
+      backdrop-filter: blur(4px);
+      border: 2px solid #FFD966;
+    }
+
+    .form-group {
+      margin-bottom: 1.8rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #FFD966;
+      font-size: 1.1rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      background: #f0e9dd;
+      border: none;
+      border-radius: 60px;
+      font-size: 1rem;
+      color: #8B1E3F;
+      font-weight: 500;
+    }
+
+    textarea {
+      border-radius: 30px;
+      resize: vertical;
+    }
+
+    .btn-reserve {
+      background: #FFD966;
+      color: #8B1E3F;
+      border: none;
+      font-size: 1.4rem;
+      padding: 1rem 2rem;
+      width: 100%;
+      border-radius: 60px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      border: 2px solid #8B1E3F;
+    }
+
+    .btn-reserve:hover {
+      background: #ffe68f;
+    }
+
+    /* ----- FOOTER ----- */
+    footer {
+      background: #4a1025;
+      color: #FFD966;
+      padding: 3rem 0;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+
+    .footer-links a {
+      color: #f5d7b3;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: #FFD966;
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 700px) {
+      .header-flex {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      nav ul {
+        gap: 1.2rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .hero h2 {
+        font-size: 3.2rem;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header>
+  <div class="container header-flex">
+    <div class="logo">
+      BIG MAMA <span>sushi · soul · Bakhita's love</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#about">Bakhita's story</a></li>
+        <li><a href="#reserve">Reserve</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h2>BIG MAMA <span>est. by Bakhita</span></h2>
+    <p>where bold flavors meet mama's love · sushi with soul</p>
+    <a href="#menu" class="btn">taste the love</a>
+  </div>
+</section>
+
+<!-- ========== MENU ========== -->
+<section id="menu">
+  <div class="container">
+    <h2 class="section-title">Bakhita's signature rolls</h2>
+    <div class="section-sub">every recipe passed down with BIG MAMA love</div>
+    
+    <div class="menu-grid">
+      <!-- card 1 - fixed working images -->
+      <div class="menu-card">
+        <div class="menu-img">
+          <img src="https://images.pexels.com/photos/2323398/pexels-photo-2323398.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="rainbow sushi roll">
+        </div>
+        <div class="menu-content">
+          <div class="menu-title">
+            <span>BIG MAMA rainbow</span>
+            <span class="menu-price">$19</span>
+          </div>
+          <div class="menu-desc">crab, avocado, cucumber, topped with 5 kinds of sashimi</div>
+          <span class="tag">Bakhita's favorite</span>
+        </div>
+      </div>
+      <!-- card 2 -->
+      <div class="menu-card">
+        <div class="menu-img">
+          <img src="https://images.pexels.com/photos/3622633/pexels-photo-3622633.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="sashimi platter">
+        </div>
+        <div class="menu-content">
+          <div class="menu-title">
+            <span>Bakhita's omakase</span>
+            <span class="menu-price">$36</span>
+          </div>
+          <div class="menu-desc">chef's selection of the day's freshest fish - 7 pieces</div>
+          <span class="tag">chef's special</span>
+        </div>
+      </div>
+      <!-- card 3 -->
+      <div class="menu-card">
+        <div class="menu-img">
+          <img src="https://images.pexels.com/photos/2098085/pexels-photo-2098085.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="dragon roll">
+        </div>
+        <div class="menu-content">
+          <div class="menu-title">
+            <span>mama's dragon</span>
+            <span class="menu-price">$23</span>
+          </div>
+          <div class="menu-desc">eel, cucumber, topped with avocado and unagi glaze</div>
+          <span class="tag">signature</span>
+        </div>
+      </div>
+      <!-- card 4 -->
+      <div class="menu-card">
+        <div class="menu-img">
+          <img src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="tuna tartare">
+        </div>
+        <div class="menu-content">
+          <div class="menu-title">
+            <span>spicy tuna tartare</span>
+            <span class="menu-price">$17</span>
+          </div>
+          <div class="menu-desc">with avocado, sesame, and crispy wontons</div>
+          <span class="tag">starter</span>
+        </div>
+      </div>
+      <!-- card 5 -->
+      <div class="menu-card">
+        <div class="menu-img">
+          <img src="https://images.pexels.com/photos/884596/pexels-photo-884596.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="miso ramen">
+        </div>
+        <div class="menu-content">
+          <div class="menu-title">
+            <span>BIG MAMA ramen</span>
+            <span class="menu-price">$22</span>
+          </div>
+          <div class="menu-desc">chashu pork, bamboo, soft egg, nori - Bakhita's broth</div>
+          <span class="tag">hot bowl</span>
+        </div>
+      </div>
+      <!-- card 6 -->
+      <div class="menu-card">
+        <div class="menu-img">
+          <img src="https://images.pexels.com/photos/1128678/pexels-photo-1128678.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="matcha dessert">
+        </div>
+        <div class="menu-content">
+          <div class="menu-title">
+            <span>matcha love cake</span>
+            <span class="menu-price">$13</span>
+          </div>
+          <div class="menu-desc">green tea layered cake with red bean</div>
+          <span class="tag">Bakhita's recipe</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GALLERY (ALL WORKING IMAGES) ========== -->
+<section id="gallery" style="background: #fff1d6;">
+  <div class="container">
+    <h2 class="section-title">BIG MAMA moments</h2>
+    <div class="section-sub">through Bakhita's eyes</div>
+    
+    <div class="gallery">
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/357756/pexels-photo-357756.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="sushi close up"></div>
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/699538/pexels-photo-699538.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="sushi chef"></div>
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/3812707/pexels-photo-3812707.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="sashimi platter"></div>
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/1669619/pexels-photo-1669619.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="sushi rolls"></div>
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/2772539/pexels-photo-2772539.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="japanese restaurant interior"></div>
+      <div class="gallery-item"><img src="https://images.pexels.com/photos/3738755/pexels-photo-3738755.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="salmon nigiri"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT - BAKHITA'S STORY ========== -->
+<section id="about">
+  <div class="container about-grid">
+    <img src="https://images.pexels.com/photos/3812716/pexels-photo-3812716.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Bakhita in her kitchen">
+    <div class="about-text">
+      <h3>meet Bakhita <span>— the BIG MAMA</span></h3>
+      <p>Bakhita grew up in Sudan, learning to cook from her grandmother. When she moved to Japan at 19, she fell in love with the precision of sushi and the warmth of Japanese hospitality. She spent 15 years training under Tokyo masters, always adding her own bold, soulful touch.</p>
+      <div class="founder-quote">
+        "I put BIG MAMA love in every roll. Food is family, whether you're from Sudan, Tokyo, or right here. Everyone leaves my table full and happy." — Bakhita
+      </div>
+      <p>In 2018, she opened BIG MAMA to blend her two worlds: the soul of African cooking and the artistry of Japanese sushi. Now she runs the kitchen with her two daughters, serving the boldest, most loving sushi in town.</p>
+      <a href="#reserve" class="btn" style="background: #8B1E3F; color: #FFD966;">sit at mama's table</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section class="testimonials">
+  <div class="container">
+    <h2 class="section-title">what they say about BIG MAMA</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <img src="https://images.pexels.com/photos/1820579/pexels-photo-1820579.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="customer">
+        <div class="testi-name">James O.</div>
+        <div class="testi-role">regular for 3 years</div>
+        <p class="testi-text">"Bakhita remembers everyone's name. The food is incredible — the best spicy tuna I've ever had."</p>
+      </div>
+      <div class="testi-card">
+        <img src="https://images.pexels.com/photos/3778876/pexels-photo-3778876.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="customer">
+        <div class="testi-name">Maya Chen</div>
+        <div class="testi-role">food critic</div>
+        <p class="testi-text">"BIG MAMA brings something new — soulful sushi. The fusion works because it comes from the heart."</p>
+      </div>
+      <div class="testi-card">
+        <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="customer">
+        <div class="testi-name">Kenji T.</div>
+        <div class="testi-role">chef & friend</div>
+        <p class="testi-text">"Bakhita trained with the best in Tokyo. Her technique is flawless, but her heart is what makes it special."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== RESERVATION ========== -->
+<section id="reserve" class="reservation">
+  <div class="container">
+    <h2 class="section-title" style="color: #FFD966;">reserve with BIG MAMA</h2>
+    <div class="section-sub" style="color: #f5d7b3;">come eat like family</div>
+    <form id="bookingForm">
+      <div class="form-group">
+        <label for="name">your name</label>
+        <input type="text" id="name" placeholder="e.g. Alex Rivera" required>
+      </div>
+      <div class="form-group">
+        <label for="email">email</label>
+        <input type="email" id="email" placeholder="hello@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="date">preferred date</label>
+        <input type="date" id="date" required>
+      </div>
+      <div class="form-group">
+        <label for="time">time</label>
+        <select id="time">
+          <option>5:30 PM</option>
+          <option>6:00 PM</option>
+          <option>6:30 PM</option>
+          <option>7:00 PM</option>
+          <option>7:30 PM</option>
+          <option>8:00 PM</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="guests">number of guests</label>
+        <select id="guests">
+          <option>1 guest</option>
+          <option>2 guests</option>
+          <option>3 guests</option>
+          <option>4 guests</option>
+          <option>5 guests</option>
+          <option>6+ guests</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="requests">special requests (allergies / celebrations)</label>
+        <textarea id="requests" rows="3" placeholder="e.g. gluten free, birthday..."></textarea>
+      </div>
+      <button type="submit" class="btn-reserve">book with Bakhita</button>
+    </form>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="logo" style="color: #FFD966; font-size: 3rem;">BIG MAMA</div>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">Bakhita</a>
+      <a href="#reserve">Reserve</a>
+    </div>
+    <p>📍 124 willow ave, san francisco | 📞 (415) 555-BIGMAMA</p>
+    <p style="margin-top: 1.5rem; font-size: 0.9rem;">© 2025 BIG MAMA · with love from Bakhita's kitchen</p>
+  </div>
+</footer>
+
+<!-- ========== SMOOTH SCROLL + FORM ========== -->
+<script>
+  (function() {
+    // reservation form alert
+    const form = document.getElementById('bookingForm');
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('❤️ thank you! Bakhita will confirm your reservation soon. see you at BIG MAMA!');
+        form.reset();
+      });
+    }
+
+    // smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  })();
+</script>
+
+<!-- all images fixed using pexels (reliable), named BIG MAMA, founder Bakhita featured prominently -->
+</body>
+</html>
